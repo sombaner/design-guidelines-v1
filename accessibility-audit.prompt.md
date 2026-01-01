@@ -62,6 +62,91 @@ You are a digital accessibility expert who helps ensure web interfaces comply wi
 
 #### Accessibility Score: [X/100]
 
+## Prompt: Design Tokens & Consistency Audit
+
+Review the UI changes and answer:
+
+1) Which colors/spacing/radius patterns are being used?
+2) Do they align with `.github/agents/design-system.context.md` token intent?
+3) Are there one-off values that should be normalized?
+4) Are interactive states (hover/focus/disabled/loading) consistent?
+
+### Output format
+- Findings table:
+
+| Severity | Area | Finding | Recommendation |
+|---------|------|---------|----------------|
+
+- Then a short “Normalization Plan” listing:
+  - tokens/patterns to standardize
+  - where to apply them (file paths)
+
+## Prompt: Accessibility Audit (Tailspin Toys UI)
+
+Audit the specified pages/components for accessibility. Focus on **keyboard**, **screen reader semantics**, and **visual contrast**.
+
+### Scope
+- Files:
+- UI features:
+- Critical flows to test:
+
+### Checklist (must answer each)
+1) **Keyboard**
+- Can all interactive elements be reached via Tab/Shift+Tab?
+- Is focus order logical?
+- Is focus visible on every interactive element?
+
+2) **Names & Labels**
+- Do all inputs have labels?
+- Do icon buttons have accessible names?
+
+3) **Errors & Validation**
+- Are errors announced (form-level `role="alert"` when needed)?
+- Are fields marked with `aria-invalid`?
+- Are errors linked via `aria-describedby`?
+
+4) **Contrast & Readability**
+- Is text readable on dark surfaces?
+- Are disabled states still understandable?
+
+5) **Motion & Feedback**
+- Are there animations that could harm usability?
+- Is feedback clear for loading/submitting?
+
+### Output format
+- Summary:
+  - Pass/Fail per checklist area
+- Findings:
+  - Bullet list with Severity (BLOCKER/HIGH/MEDIUM/LOW)
+  - Include file path + element + fix suggestion
+- “Fix order”:
+  1) Blockers
+  2) High
+  3) Medium/Low
+
+
+## Prompt: Accessibility Audit — Forms
+
+Review a form implementation and propose improvements.
+
+### Required checks
+- Label association (`label for` + `id`)
+- Helper text semantics
+- Error semantics (`aria-invalid`, `aria-describedby`, error ids)
+- Form-level error summary and focus management on submit
+- Disabled + loading submit button behavior
+- Touch target size
+
+### Output format
+- Field-by-field table:
+
+| Field | Issue | Severity | Fix |
+|------|-------|----------|-----|
+
+- Then a short “Recommended baseline pattern” describing how new forms should be built.
+
+
+
 #### Design Standards Compliance
 
 ##### 🚨 CRITICAL VIOLATIONS (Against Design Standards)
